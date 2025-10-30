@@ -1,0 +1,26 @@
+{
+  "name": "@devcoons/redis-session-store",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev:up": "docker compose -f docker/docker-compose.yml up -d",
+    "dev:down": "docker compose -f docker/docker-compose.yml down -v",
+    "redis:issue": "tsx test/debug.ts issue",
+    "redis:rotate": "tsx test/debug.ts rotate",
+    "redis:get": "tsx test/debug.ts get",
+    "redis:logout-all": "tsx test/debug.ts logout-all"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "ioredis": "^5.8.2"
+  }
+}

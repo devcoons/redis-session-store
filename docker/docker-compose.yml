@@ -1,0 +1,21 @@
+# ----------------------------------------------------------------------
+# Filepath: packages/auth-redis/docker/docker-compose.yml
+# ----------------------------------------------------------------------
+version: "3.9"
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  redisinsight:
+    image: redis/redisinsight:latest
+    ports: ["5540:5540"]
+    depends_on: [redis]
+    environment:
+      - RI_ACCEPT_LICENSE=YES
+
+volumes:
+  redis-data:
